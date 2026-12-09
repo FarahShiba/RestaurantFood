@@ -7,7 +7,6 @@ const typeDefsUser = gql`
     email: String!
     firstName: String
     lastName: String
-    password: String!
     favoriteRestaurants: [RestaurantType]!
     token: String
   }

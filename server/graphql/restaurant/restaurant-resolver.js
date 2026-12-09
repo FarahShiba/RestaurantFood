@@ -82,9 +82,7 @@ const resolversRestaurant = {
           ...args.input,
           user: args.input.userId,
         });
-        console.log(args.input);
         const user = await User.findById(args.input.userId);
-        console.log(user);
         if (!user) {
           throw new Error("User not found");
         }

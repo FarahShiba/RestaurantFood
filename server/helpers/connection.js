@@ -1,14 +1,12 @@
-//1.a
 const mongoose = require("mongoose");
 
-//connected to mongodb 1B
 async function connection(connectionString) {
   try {
-    await mongoose.connect(connectionString);
-  } catch (error) {
-    console.log("Connection failed to MongoDB", error);
+    await mongoose.connect(connectionString, { dbName: "restaurants" });
+  } catch {
+    console.error("Could not connect to the restaurants database");
     process.exit(1);
   }
 }
 
-module.exports.connection = connection;
+module.exports = { connection };

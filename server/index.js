@@ -22,7 +22,7 @@ const resolversMerged = mergeResolvers(registerResolvers);
 const { connection } = require("./helpers/connection");
 //import config(1c) // Get appPrivateKey and dbConnectionString from config
 const config = require("config");
-const { func } = require("joi");
+const { GraphQLError } = require("graphql");
 const appPrivateKey = config.get("appPrivateKey");
 //importing connection string from config file(1c)
 const dbConnectionString = config.get("db.connectionString");
@@ -42,10 +42,10 @@ async function startServer() {
     introspection: true,
   });
 
-  connection(dbConnectionString + "restaurants"); //connected to mongodb and then making this connection (1b)
+  await connection(dbConnectionString);
 
   const { url } = await startStandaloneServer(server, {
-    listen: { port: 4005 },
+    listen: { port: Number(process.env.PORT || 4005), host: process.env.HOST },
     context: async function ({ req, res }) {
       try {
         const token = req.headers.authorization || "";

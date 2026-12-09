@@ -29,7 +29,6 @@ const resolversUser = {
     users: async function (context) {
       try {
         isAuthenticated(context);
-        console.log(context.user);
         const users = await User.find();
         return users;
       } catch (error) {
@@ -53,7 +52,6 @@ const resolversUser = {
           });
         }
 
-        console.log(context);
         const user = new User({
           username: args.input.username,
           email: args.input.email,
