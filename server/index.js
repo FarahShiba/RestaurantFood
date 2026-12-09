@@ -1,3 +1,5 @@
+//load the settings from .env first, before config reads them
+require("dotenv").config();
 const { ApolloServer } = require("@apollo/server"); //import from Apollo server
 const { startStandaloneServer } = require("@apollo/server/standalone");
 // const { startServerAndCreateNextHandler } = require("@as-integrations/next");
@@ -18,7 +20,6 @@ const resolversMerged = mergeResolvers(registerResolvers);
 //importing connection
 //after making connection on the folder connection file, make const connection (1a)
 const { connection } = require("./helpers/connection");
-require("dotenv").config();
 //import config(1c) // Get appPrivateKey and dbConnectionString from config
 const config = require("config");
 const { func } = require("joi");

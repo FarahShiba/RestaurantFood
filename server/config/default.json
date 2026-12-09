@@ -1,7 +1,7 @@
 {
   "appName": "RestaurantFood",
-  "appPrivateKey": "defaultPrivateKey",
+  "appPrivateKey": "",
   "db": {
-    "connectionString": "mongodb+srv://tambunanfarahshiba:TtTz8FQVD8ArddEo@restaurantfood.zuogz.mongodb.net/"
+    "connectionString": ""
   }
 }
